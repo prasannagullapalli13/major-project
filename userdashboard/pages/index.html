@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janamitra - Government Schemes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button onclick="history.back()" class="back-btn">
+    ⬅ Back
+</button>
+    <h1>Janamitra - Government Schemes</h1>
+
+<p class="tagline">
+    Empowering Citizens Through Digital Government Services
+</p>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Government Schemes..."
+>
+
+<h3 class="category-title">Explore Schemes</h3>
+
+<div id="filter-buttons">
+    <button onclick="filterCategory('All')">🏛 All Schemes</button>
+    <button onclick="filterCategory('Farmer')">🌾 Farmers</button>
+    <button onclick="filterCategory('Student')">🎓 Students</button>
+    <button onclick="filterCategory('Women')">👩 Women</button>
+    <button onclick="filterCategory('Senior Citizen')">👴 Senior Citizens</button>
+</div>
+
+<div id="scheme-container"></div>
+<h2 class="favorite-heading">❤️ Favorite Schemes</h2>
+
+<div id="favoriteSchemes"></div>
+<div class="eligibility-box">
+
+    <h3>Check Scheme Eligibility</h3>
+
+    <input type="number" id="ageInput" placeholder="Enter Age">
+
+    <select id="categoryInput">
+        <option value="">Select Category</option>
+        <option value="Farmer">Farmer</option>
+        <option value="Student">Student</option>
+        <option value="Women">Women</option>
+        <option value="Senior Citizen">Senior Citizen</option>
+    </select>
+
+    <button class="btn" onclick="checkEligibility()">
+        Check Eligibility
+    </button>
+
+</div>
+
+<div id="eligibilityResult"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

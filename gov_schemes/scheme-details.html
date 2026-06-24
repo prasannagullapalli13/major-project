@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scheme Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button onclick="goBack()" class="btn">
+        ← Back
+    </button>
+
+    <div class="scheme-card" style="margin:30px auto;max-width:600px;">
+
+        <h1 id="title"></h1>
+
+        <div id="details"></div>
+
+    </div>
+
+<script>
+
+const schemes = [
+{
+name:"PM Kisan",
+category:"Farmer",
+eligibility:"All eligible farmers",
+documents:"Aadhaar Card, Bank Passbook"
+},
+{
+name:"PM Awas Yojana",
+category:"Housing",
+eligibility:"Low-income families",
+documents:"Aadhaar Card, Income Certificate"
+},
+{
+name:"Sukanya Samriddhi Yojana",
+category:"Women",
+eligibility:"Girl child below 10 years",
+documents:"Birth Certificate, Aadhaar Card"
+},
+{
+name:"National Scholarship",
+category:"Student",
+eligibility:"Eligible students",
+documents:"Student ID, Income Certificate"
+},
+{
+name:"Old Age Pension",
+category:"Senior Citizen",
+eligibility:"Citizens above 60 years",
+documents:"Aadhaar Card, Age Proof"
+}
+];
+
+const selected =
+localStorage.getItem("selectedScheme");
+
+const scheme =
+schemes.find(s => s.name === selected);
+
+document.getElementById("title").innerText =
+scheme.name;
+
+document.getElementById("details").innerHTML = `
+<div class="detail-box">
+<b>📂 Category</b><br>
+${scheme.category}
+</div>
+
+<div class="detail-box">
+<b>✅ Eligibility</b><br>
+${scheme.eligibility}
+</div>
+
+<div class="detail-box">
+<b>📄 Required Documents</b><br>
+${scheme.documents}
+</div>
+`;
+
+function goBack() {
+window.history.back();
+}
+
+</script>
+
+</body>
+</html>

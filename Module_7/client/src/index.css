@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,0.85),
+      rgba(255,255,255,0.85)
+    ),
+    url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ✅ Link hover effect (must be outside body) */
+a:hover {
+  color: #ffeb3b;
+  padding-left: 5px;
+  transition: 0.3s;
+}

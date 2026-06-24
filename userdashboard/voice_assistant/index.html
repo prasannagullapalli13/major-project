@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janamitra Voice Assistant</title>
+
+    <script src="https://code.responsivevoice.org/responsivevoice.js"></script>
+</head>
+<body>
+
+<button onclick="history.back()"
+style="padding:10px 20px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;">
+⬅ Back
+</button>
+
+<h1>🎤 Janamitra Voice Assistant</h1>
+
+<button onclick="startListening()">Speak</button>
+
+<p id="output">మీ మాట ఇక్కడ కనిపిస్తుంది...</p>
+<p id="response"></p>
+
+<script>
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "te-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    function startListening() {
+        document.getElementById("response").innerText = "వింటున్నాను...";
+        recognition.start();
+    }
+
+    recognition.onresult = function(event) {
+
+        const text = event.results[0][0].transcript.toLowerCase();
+
+        document.getElementById("output").innerText =
+            "మీరు చెప్పింది: " + text;
+
+        let response = "";
+        let targetUrl = "";
+
+        /* Government Schemes */
+
+        if (
+            text.includes("పథకాలు") ||
+            text.includes("scheme") ||
+            text.includes("schemes") ||
+            text.includes("government scheme") ||
+            text.includes("government schemes") ||
+            text.includes("ప్రభుత్వ") ||
+            text.includes("రైతు భరోసా") ||
+            text.includes("amma vodi") ||
+            text.includes("అమ్మ ఒడి") ||
+            text.includes("pension") ||
+            text.includes("పింఛన్") ||
+            text.includes("scholarship") ||
+            text.includes("స్కాలర్ షిప్")
+        ) {
+            response = "ప్రభుత్వ పథకాల విభాగం తెరుస్తున్నాను.";
+            targetUrl = "../pages/index.html";
+        }
+
+        /* Farmer Support */
+
+        else if (
+            text.includes("రైతు") ||
+            text.includes("farmer") ||
+            text.includes("farmer support")
+        ) {
+            response = "రైతు సహాయ కేంద్రం ఓపెన్ చేస్తున్నాను.";
+            targetUrl = "../pages/farmer.html";
+        }
+
+        /* Complaint Module */
+
+        else if (
+            text.includes("ఫిర్యాదు") ||
+            text.includes("కంప్లైంట్") ||
+            text.includes("complaint")
+        ) {
+            response = "ఫిర్యాదుల విభాగాన్ని తెరుస్తున్నాను.";
+            targetUrl = "../pages/complaint.html";
+        }
+
+        /* Unknown Command */
+
+        else {
+            response = "క్షమించండి, మీరు అడిగిన సమాచారం నాకు తెలియదు.";
+            targetUrl = null;
+        }
+
+        document.getElementById("response").innerText =
+            "సమాధానం: " + response;
+
+        if (targetUrl) {
+
+            responsiveVoice.speak(
+                response,
+                "Hindi Female",
+                {
+                    onend: function () {
+                        window.location.href = targetUrl;
+                    }
+                }
+            );
+
+        } else {
+
+            responsiveVoice.speak(
+                response,
+                "Hindi Female"
+            );
+        }
+    };
+
+    recognition.onerror = function(event) {
+
+        document.getElementById("response").innerText =
+            "Error: " + event.error;
+    };
+</script>
+
+</body>
+</html>

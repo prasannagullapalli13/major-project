@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janamitra - Complaint Management</title>
+    <link rel="stylesheet" href="complaint.css">
+</head>
+<body>
+    
+    <button onclick="history.back()" class="back-btn">
+    ⬅ Back
+</button>
+    <h1>Janamitra - Complaint Management</h1>
+
+    <p class="tagline">
+        Raise Your Voice, Improve Your Community
+    </p>
+
+    <div class="complaint-box">
+
+        <h2>📝 Create Complaint</h2>
+
+        <input
+            type="text"
+            id="title"
+            placeholder="Enter Complaint Title">
+
+        <textarea
+            id="description"
+            placeholder="Describe your issue">
+        </textarea>
+
+        <select id="category">
+
+            <option value="">Select Category</option>
+            <option value="Road Issue">Road Issue</option>
+            <option value="Water Problem">Water Problem</option>
+            <option value="Street Light Issue">Street Light Issue</option>
+            <option value="Garbage Issue">Garbage Issue</option>
+
+        </select>
+
+        <input
+            type="file"
+            id="photo">
+
+        <img
+            id="preview"
+            width="200"
+            alt="Photo Preview">
+
+        <button
+            class="btn"
+            onclick="submitComplaint()">
+
+            Submit Complaint
+
+        </button>
+
+    </div>
+
+    <div id="notification"></div>
+
+    <h2 class="history-title">
+        📋 Complaint History
+    </h2>
+
+    <div id="complaintsList"></div>
+
+    <h2 class="history-title">
+        🔍 Track Complaint Status
+    </h2>
+
+    <div class="track-box">
+
+        <input
+            type="text"
+            id="trackId"
+            placeholder="Enter Complaint ID">
+
+        <button
+            class="btn"
+            onclick="trackComplaint()">
+
+            Track Status
+
+        </button>
+
+    </div>
+
+    <div id="statusResult"></div>
+
+    <script src="../js/complaint.js"></script>
+
+</body>
+</html>
